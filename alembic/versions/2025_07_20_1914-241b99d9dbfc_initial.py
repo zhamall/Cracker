@@ -1,0 +1,98 @@
+"""Начальная схема БД.
+
+Revision ID: 241b99d9dbfc
+Revises:
+Create Date: 2025-07-20 19:14:06.808566
+
+"""
+
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+from sqlalchemy.dialects import postgresql
+
+# Идентификаторы ревизий для Alembic.
+revision: str = "241b99d9dbfc"
+down_revision: Union[str, Sequence[str], None] = None
+branch_labels: Union[str, Sequence[str], None] = None
+depends_on: Union[str, Sequence[str], None] = None
+
+
+def upgrade() -> None:
+    """Применить миграцию (создать объекты схемы)."""
+    # ### команды сгенерированы Alembic — при необходимости отредактируйте ###
+    op.create_table(
+        "tracker_structure",
+        sa.Column("id", sa.Uuid(), nullable=False),
+        sa.Column(
+            "data", postgresql.JSONB(astext_type=sa.Text()), nullable=False
+        ),
+        sa.PrimaryKeyConstraint("id"),
+    )
+    op.create_table(
+        "users",
+        sa.Column("id", sa.String(), nullable=False),
+        sa.PrimaryKeyConstraint("id"),
+    )
+    op.create_table(
+        "trackers",
+        sa.Column("id", sa.Uuid(), nullable=False),
+        sa.Column("name", sa.String(), nullable=False),
+        sa.Column("user_id", sa.String(), nullable=False),
+        sa.Column("structure_id", sa.Uuid(), nullable=False),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("TIMEZONE('utc', now())"),
+            nullable=False,
+        ),
+        sa.ForeignKeyConstraint(
+            ["structure_id"], ["tracker_structure.id"], ondelete="RESTRICT"
+        ),
+        sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
+        sa.PrimaryKeyConstraint("id"),
+        sa.UniqueConstraint("name"),
+    )
+    op.create_index(
+        op.f("ix_trackers_user_id"), "trackers", ["user_id"], unique=False
+    )
+    op.create_table(
+        "tracker_data",
+        sa.Column("id", sa.Uuid(), nullable=False),
+        sa.Column("tracker_id", sa.Uuid(), nullable=False),
+        sa.Column(
+            "data", postgresql.JSONB(astext_type=sa.Text()), nullable=False
+        ),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("TIMEZONE('utc', now())"),
+            nullable=False,
+        ),
+        sa.ForeignKeyConstraint(
+            ["tracker_id"], ["trackers.id"], ondelete="CASCADE"
+        ),
+        sa.PrimaryKeyConstraint("id"),
+    )
+    op.create_index(
+        op.f("ix_tracker_data_tracker_id"),
+        "tracker_data",
+        ["tracker_id"],
+        unique=False,
+    )
+    # ### конец команд Alembic ###
+
+
+def downgrade() -> None:
+    """Откатить миграцию."""
+    # ### команды сгенерированы Alembic — при необходимости отредактируйте ###
+    op.drop_index(
+        op.f("ix_tracker_data_tracker_id"), table_name="tracker_data"
+    )
+    op.drop_table("tracker_data")
+    op.drop_index(op.f("ix_trackers_user_id"), table_name="trackers")
+    op.drop_table("trackers")
+    op.drop_table("users")
+    op.drop_table("tracker_structure")
+    # ### конец команд Alembic ###

@@ -1,0 +1,42 @@
+# Контекст для Cursor / нейросети: что не индексировать и не подмешивать в промпт.
+# Синтаксис как у .gitignore.
+
+# Зависимости и сборка (шум, тысячи файлов)
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+wheels/
+
+# Кэши инструментов
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.cache/
+*.cover
+htmlcov/
+
+# Секреты (не показывать модели)
+.env
+.env.local
+.env.*.local
+
+# Логи и временные файлы
+*.log
+logs/
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+
+# Большие бинарные / архивы (при появлении)
+*.zip
+*.tar.gz
+*.sqlite3

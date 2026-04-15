@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+.eggs/
+dist/
+build/
+wheels/
+pip-wheel-metadata/
+*.manifest
+*.spec
+
+# Виртуальные окружения
+.venv/
+venv/
+ENV/
+
+# Тесты и покрытие
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+.cache
+pytestdebug.log
+.tox/
+.nox/
+
+# Типизация / линтеры (если появятся)
+.mypy_cache/
+.ruff_cache/
+dmypy.json
+
+# Секреты и локальная конфигурация
+.env*
+!.env.example
+!.env*.example
+
+# IDE и ОС
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Логи
+*.log
+logs/
